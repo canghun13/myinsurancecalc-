@@ -1,3 +1,26 @@
+# MyInsuranceCalc.com 인수인계 (2026-11-16 — 29회차)
+
+## 데이터 (Bing 11/16, GSC ~11/13, GA4 10/19~11/15)
+- Bing 노출 38,042→41,336, 클릭 272→317. pilots 34,254/1(비인간).
+- **사장·임원 급여 허브 359→813 노출, 클릭 15→34, 순위 3.8** — 사이트 최대 클릭 페이지. 신규 쿼리: MO "owner payroll agreement", OK "LLC member min max", UT "wc payroll cap", PA "max earnings to pay workers comp premium", "maximum wage to report for a workers comp audit".
+- health MA 123→224(클릭 9), IL 68→132, MI 100→139, NH 17→44 — 11/9 나이별 섹션 이후 상승 지속. WC IL 81→114(클릭 10), MD 69→106, WA 8→41.
+- 11/3 셀러 3개·질환 2개, 11/9 철수 허브: Bing 보고서엔 아직 없음.
+- **Google: 크롤링됨-미색인 7→101 급증**(10/24 70, 11/7 75, 11/10 101). 대부분 6~7월에 마지막 크롤링된 주별 템플릿 페이지(home 23, car 22, health 19, life 12, renters 9, WC 5, business 3) + 옛 블로그 8개. 발견됨-미색인 30→39(11월 신규 글들 포함). Google 노출은 원래 거의 0이라 트래픽 영향은 없음. 재크롤링 전 판정이라 개선 반영 안 된 상태 — 별도 조치 수단 없음, 추이만 관찰.
+- GA4 활성 527(bing 182, ddg 37, yahoo 29).
+
+## 작업 (11/16)
+1. **신규: blog/workers-comp-payroll-what-counts** — 산재 보험료 급여 포함/제외 표(초과근무 할증분·팁·401k·Section 125·고용주 기여·per diem·퇴직금·식사/숙소·주식), 초과근무 계산 예시, 주별 예외(PA·DE 초과근무 제외 불가·팁 연방 최저임금까지 포함, NV 초과근무·팁·퇴직금 제외 불가, NJ 팁 포함, CA Section 125·식사 제외, TX 안전 포상 제외, WA 시간 기준), **직원 1인당 급여 상한**(사장/임원 + NV). 출처: ICW Group 감사 지침, NCCI Basic Manual Rule 2(NC판), Texas Mutual.
+2. **Nevada WC: "Payroll Cap Rises to $98,433.60 (October 1, 2026)" 섹션 + FAQ** — SB 317, 민간 고용주 1인당 $36,000 → 최대 평균 월임금×12 = $98,433.60(10/1/2026 신규·갱신, 매년 1/1 갱신), 공공기관은 $36,000 유지(선택 가능), 임원·LLC 매니저·개인사업자·파트너 규칙은 영향 없음(NV DIR 2026.2.6 문서). 2026.3.1 손실원가 +21.6%.
+3. 감사 가이드 초과근무 단락에 DE·PA·NV 예외 + 신규 글 링크, 사장 급여 허브·비용 허브·WC 계산기 사이드바 링크.
+4. **KY Molina 철수 확인**(healthinsurance.org 10/23: "Molina will not offer Marketplace plans in Kentucky after the end of 2026"; Anthem·WellCare 각 +18.7% 승인) → KY 페이지 문장 수정 + FAQ, 철수 허브 단서 제거.
+- 검증: 479파일, json/균형/링크/FAQ 0, 390/1280 넘침 0.
+
+## 다음
+1. 11/23 데이터: 급여 포함 기준 글·NV 섹션 반응, 사장 급여 허브 유지, health 나이별 섹션.
+2. 사장 급여 클러스터 확장 후보: 주별 "owner/LLC member" 롱테일(MO 합의서, OK LLC, UT cap)이 계속 늘면 주 페이지 섹션 FAQ 보강.
+3. Google 크롤링됨-미색인 추이 관찰(템플릿 주 페이지). 
+4. 이월: WC 최대치 ND·WV·WI·WY, NY 2026.7.1; WC 신체부위별 보상 클러스터; STR 도시별; renters·business 수작업 재작성; Utah DOPL aggregate.
+
 # MyInsuranceCalc.com 인수인계 (2026-11-09 — 28회차)
 
 ## 데이터 (Bing 11/9, GSC ~11/7, GA4 10/12~11/8)
