@@ -1,3 +1,29 @@
+# MyInsuranceCalc.com 인수인계 (2026-11-23 — 30회차)
+
+## 데이터 (Bing 11/23, GSC ~11/21, GA4 10/26~11/22)
+- Bing 노출 41,336→42,458, 클릭 317→336. pilots 35,209/1(비인간).
+- **사장·임원 급여 허브 813→1,165 노출, 클릭 34→45, 순위 3.9** — 계속 1위 페이지. 쿼리 다양화: "minimum payroll workers comp"(8), "state workers comp owners min/max"(클릭 4), "executive officer payroll cap by state 2026", KS·OK LLC 멤버, SC·NY·NJ 임원 상한.
+- WC WA 41→146(쿼리: 근로자 부담분, 2026 요율, 요건, fee schedule), MD 106→153, IL 114→156(클릭 13), OH 86→112. 11/16 급여 기준 글 첫 주 63 노출·순위 5.6.
+- health MA 224→301, MI·IL 소폭 상승.
+- Google: 발견됨-미색인 39→40 (이번 주 크롤링됨-미색인 파일은 없음). 노출 사실상 0 유지.
+- GA4 활성 717(direct 451 — 대부분 봇/싱가포르·애시번, bing 199).
+
+## 작업 (11/23)
+1. **신규: blog/do-employees-pay-for-workers-comp** — 근로자 부담이 있는 3개 주(WA 평균 24~25%: medical aid·Stay at Work·supplemental pension 절반씩, accident fund는 고용주만 / OR WBF 2026 1.8센트→2027안 2.2센트+BOLI 0.2센트, 고용주 최소 절반 / NM $4.30 중 근로자 $2), 그 외 주는 공제 불법(MO 287.290, CA LC 3751, NY WCL §31, OH 4123.81, LA 23:1163 벌칙) + 급여명세서의 SDI/TDI·occupational accident 구분 + 불법 공제 시 대응. 원문 확인: NY·OH·LA·MO 조문.
+2. **WA WC: "2027 Rates and the Worker Share" 섹션 + FAQ 2** — L&I 2027 제안 평균 +4.9%(주당 $1.44, 연 $75/정규직, $100당 약 $1.50, 326개 중 311개 클래스 인상), 부담 구조 표. 12월 확정 전이라 "proposed"로 표기 → **12월 L&I 확정 발표 후 문구 갱신 필요.**
+3. **OR WC: "2027 Rates and the Workers' Benefit Fund Assessment" 섹션 + FAQ** — 순보험료 +2.1%안(평균 92센트/$100, 2026 89센트), WBF. 역시 제안 단계.
+4. **VA WC 오류 수정** — "건설업 2명 이상" 근거 없음(VWC: 2명 초과 정규 고용, 파트타임 포함, 원청은 하도급 직원 합산) → 히어로·본문·meta 수정.
+5. NM 수수료 섹션·급여 기준 글·사장 급여 허브에서 신규 글 링크.
+- 사장 급여 허브의 오래된 행(CA 9/1/2025, NY·MA·WI 10/1/2025, MT·SD 7/1/2025, VT 4/1/2025, RI 8/1/2025, NV 3/1/2025): ICW 2026 표(3/11판)가 여전히 최신이라 갱신 못 함. 1차 자료(WCIRB·NYCIRB·WCRB) 웹 미공개. 다음에 ICW 2027판(보통 1~3월) 나오면 일괄 갱신.
+- 검증: 480파일, json/균형/링크/FAQ 0, 390/1280 넘침 0.
+
+## 다음
+1. 11/30 데이터: 근로자 부담 글, WA·OR 섹션, 사장 급여 허브.
+2. **12월: WA L&I 2027 확정치, OR 2027 확정치 반영**(현재 "proposed").
+3. 사장 급여 클러스터: LLC 멤버 포함/제외 규칙(KS·OK 쿼리) 주별 FAQ 후보 — 주별 규칙 검증 부담 큼, 쿼리 계속 늘면 착수.
+4. 주별 WC 요건(직원 수 기준) 재검증 후보: NFIB 표(2017)와 우리 페이지 차이 — RI(우리 1+, NFIB 4+), MI 문구, SC $3,000 급여 조건, KS $20,000 급여 기준 누락. 확인 후 수정.
+5. 이월: WC 최대치 ND·WV·WI·WY, NY 2026.7.1; 신체부위 보상 클러스터; STR 도시별; renters·business 수작업 재작성; Utah DOPL aggregate.
+
 # MyInsuranceCalc.com 인수인계 (2026-11-16 — 29회차)
 
 ## 데이터 (Bing 11/16, GSC ~11/13, GA4 10/19~11/15)
