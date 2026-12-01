@@ -1,3 +1,27 @@
+# MyInsuranceCalc.com 인수인계 (2026-12-01 — 31회차)
+
+## 데이터 (Bing 12/1, GSC ~11/28, GA4 11/3~11/30)
+- Bing 노출 42,458→42,970, 클릭 336→342. pilots 35,200/0(비인간).
+- 사장·임원 급여 허브 1,165→1,450, 클릭 45→49(순위 4.0). 쿼리: NJ·SC·TN 건설 임원 한도.
+- WC WA 146→198(쿼리: "state of washington workers comp rates", "L&I compensation rate", "hourly risk"), 급여 기준 글 63→114, NV 클릭 11(CTR 10.8%), IL 클릭 16.
+- 자동차 CA 39→85, FL 29→53 — 최저 요건 쿼리. term-vs-whole 계산기 21→46(순위 9.1).
+- Google: 크롤링됨-미색인 101→129, 발견됨-미색인 42. 노출 사실상 0 — Bing 중심 유지.
+- GA4 활성 905(direct 676 — 싱가포르 189 등 봇성 트래픽 증가, bing 171).
+
+## 작업 (12/1)
+1. **신규: blog/workers-comp-remote-employees-other-states** — 다른 주 재택 직원: 어느 주 법 적용, Item 3.A/3.C(3.C는 즉시 통지, 개시 시점 이미 근무 중이면 30일 내 통지 안 하면 미적용 가능), 독점 4개 주(OH BWC 90일 임시 인정·ND WSI·WA L&I·WY) + stop-gap, 급여는 근무 주에 보고, 임시 출장 vs 상시 원격, 재택 부상, 채용 체크리스트. 근거: AssuredPartners 정리, Ohio BWC EP-18-01. WA·OH·ND·WY·급여 기준·근로자 부담·비용 허브에서 링크. llms.txt "December 2026" 섹션 신설.
+2. **WA WC: "2026 Hourly Rates for Common Washington Risk Classes" 표 + FAQ** — L&I 2026 class별 시간당 기본요율·근로자 공제(0507 지붕 $5.7930/$1.0034, 0510 목조 $4.6938/$0.78965, 1102 트럭, 0301 조경, 6108 요양원, 3905 식당 $0.5126/$0.16165, 4904 사무 $0.2223/$0.1007), 정규직 2,000시간 연간 환산. 근로자 공제 = (medical aid+SAW+supplemental pension)/2 검산 일치.
+3. **CA 자동차: "Minimum Goes Up Again in 2035: 50/100/25" 섹션 + FAQ** (SB 1107 Vehicle Code 16451(b) 원문, 2025 갱신 시 자동 상향).
+4. **FL 자동차: "Was Florida's No-Fault (PIP) Law Repealed? Not in 2026" 섹션 + FAQ** — SB 522·HB 769 2026.3.13 위원회 폐기, 2021 거부권, AI 답변발 "7/1/2026 폐지" 오보(Insurance Journal 2026.5.5 정정).
+- 확인: WA·OR 2027 요율 아직 확정 공지 없음(12월 중 확인). NJ·ICW 2027 임원 한도 미발표.
+- 검증: 481파일, json/균형/링크/FAQ 0, 390/1280 넘침 0.
+
+## 다음
+1. 12/8 데이터: 원격 직원 글, WA 요율표, CA·FL 자동차 섹션.
+2. **12월 중: WA L&I·OR DCBS 2027 확정치 → "proposed" 문구 교체.**
+3. 1월: NJ·IN·MN 등 1/1/2027 임원 한도, ICW 2027판 일괄 갱신.
+4. 이월: WC 최대치 ND·WV·WI·WY, NY 2026.7.1; 신체부위 보상 클러스터; STR 도시별; renters·business 수작업 재작성; Utah DOPL aggregate.
+
 # MyInsuranceCalc.com 인수인계 (2026-11-23 — 30회차)
 
 ## 데이터 (Bing 11/23, GSC ~11/21, GA4 10/26~11/22)
