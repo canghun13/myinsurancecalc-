@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://myinsurancecalc.com/sitemap.xml
+Sitemap: https://myinsurancecalc.com/sitemap-bing.xml
