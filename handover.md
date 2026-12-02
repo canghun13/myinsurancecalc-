@@ -8,7 +8,7 @@
 
 ## 조치 (12/2)
 1. **구글 전용 noindex**: car·home·life·renters·business 주별 250개에 `<meta name="googlebot" content="noindex, follow" />`(canonical 앞). Bing은 영향 없음(Bing 트래픽 유지). WC·health 주별 100개, 블로그, 계산기, 허브는 색인 유지.
-2. **사이트맵 분리**: sitemap.xml(구글·robots.txt용) = 색인 대상 229개만. **sitemap-bing.xml** = noindex 250개 + private-pilots(robots.txt에 미기재 — Bing Webmaster에 수동 제출 권장). IndexNow는 변경 HTML 전체를 Bing에 계속 전송.
+2. **사이트맵 분리**: sitemap.xml = 색인 대상 229개만. **sitemap-bing.xml** = noindex 250개 + private-pilots, robots.txt에 두 사이트맵 모두 기재(d066258) — Bing은 robots.txt로 자동 수집하므로 수동 제출 불필요. Bing 수동 제출 시 "사이트의 일부가 아닌 피드 URL" 오류는 Bing 속성 URL 형태(www/http) 불일치 문제이며 파일 자체는 정상(배포 확인, XML 유효, 251개 모두 https://myinsurancecalc.com, 파일 존재 확인). 이번 커밋 IndexNow로 254개 전송 HTTP 200. 구글이 sitemap-bing.xml을 robots.txt로 읽어도 noindex 페이지라 영향 없음.
 3. **중복 정리**: blog/life-insurance-for-private-pilots → canonical을 life-insurance-for-pilots로.
 4. **자동차 50개 실데이터 교체** (gen/car_naic.py): NAIC Auto Insurance Database Average Premium Supplement 2024 데이터(책임·자차·자기차량손해·평균지출·종합보험료, 2023 대비 변화, 50개 주 순위) 표+문단+FAQ. 추정 도시별 요율표 삭제, 상단 지표·meta·비교 문장·면책 문구 교체. 자동차 허브 카드도 NAIC 값으로 + **허브 카드의 낡은 최저 한도 8개 주 수정**(FL·HI·MA·NH·NC·TN·UT·VA, CA는 2035 단계 표기).
 5. **내부 링크**: WC 허브에 "Workers' Comp Guides for Employers" 13개, health 허브에 "2027 Health Coverage Guides" 5개 — 크롤링 안 된 블로그로 가는 색인 페이지 링크 강화.
