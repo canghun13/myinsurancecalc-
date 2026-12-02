@@ -1,3 +1,25 @@
+# MyInsuranceCalc.com 인수인계 (2026-12-02 — 32회차, 구글 색인 대응)
+
+## 진단
+- GSC 12/1: 크롤링됨-미색인 129(10/19 7 → 10/24 70 → 11/13 101 → 11/27 129), 발견됨-미색인 42. 구글 클릭 8~11월 0, 노출 월 ~60.
+- 미색인 129 중 113개가 주별 템플릿(home 23, car 23, health 19, WC 16, life 14, business 12, renters 9). 11월에 재크롤링된 28개도 탈락 → 콘텐츠 개선 반영 후에도 구글이 거부.
+- 발견됨-미색인 42 = 10월 이후 새 블로그 대부분(사장 급여 허브·급여 기준·원격 직원 등 Bing 상위 글 포함) — 구글이 크롤링 자체를 미룸(사이트 품질 점수 낮음).
+- 템플릿 측정: 같은 섹션 50개 페이지 간 6-gram 유사도 중앙값 0.30~0.54, 60% 이상 페이지에 반복되는 문단 비중 car 61%·renters 64%·business 57%·health 47%·WC 47%·home 35%·life 30%. 비용 수치가 "estimated industry averages"(근거 없는 추정치)였음. 기술 문제(robots·canonical·중복 title/desc·noindex)는 없음.
+
+## 조치 (12/2)
+1. **구글 전용 noindex**: car·home·life·renters·business 주별 250개에 `<meta name="googlebot" content="noindex, follow" />`(canonical 앞). Bing은 영향 없음(Bing 트래픽 유지). WC·health 주별 100개, 블로그, 계산기, 허브는 색인 유지.
+2. **사이트맵 분리**: sitemap.xml(구글·robots.txt용) = 색인 대상 229개만. **sitemap-bing.xml** = noindex 250개 + private-pilots(robots.txt에 미기재 — Bing Webmaster에 수동 제출 권장). IndexNow는 변경 HTML 전체를 Bing에 계속 전송.
+3. **중복 정리**: blog/life-insurance-for-private-pilots → canonical을 life-insurance-for-pilots로.
+4. **자동차 50개 실데이터 교체** (gen/car_naic.py): NAIC Auto Insurance Database Average Premium Supplement 2024 데이터(책임·자차·자기차량손해·평균지출·종합보험료, 2023 대비 변화, 50개 주 순위) 표+문단+FAQ. 추정 도시별 요율표 삭제, 상단 지표·meta·비교 문장·면책 문구 교체. 자동차 허브 카드도 NAIC 값으로 + **허브 카드의 낡은 최저 한도 8개 주 수정**(FL·HI·MA·NH·NC·TN·UT·VA, CA는 2035 단계 표기).
+5. **내부 링크**: WC 허브에 "Workers' Comp Guides for Employers" 13개, health 허브에 "2027 Health Coverage Guides" 5개 — 크롤링 안 된 블로그로 가는 색인 페이지 링크 강화.
+- 검증: 481파일, json/균형/링크/FAQ 0, 390/1280 넘침 0.
+
+## 재공개 계획 (구글 noindex 해제 순서)
+- 원칙: 실데이터로 교체 + 템플릿 반복 문단 축소 후 섹션 단위로 noindex 제거하고 sitemap.xml로 복귀.
+- 1순위 car: 실데이터 교체 완료. 2~3주 후 GSC에서 핵심 페이지(사장 급여 허브 등) 크롤링·색인 시작 확인되면 car부터 재공개.
+- 2순위 home(NAIC 주택 평균보험료 데이터), 3순위 renters(NAIC 임차인 데이터), 4순위 life, 5순위 business.
+- GSC에서 "noindex 태그로 제외됨" 250개 증가는 의도된 것(오류 아님). 지표는 "색인 생성됨" 중 WC·health·블로그 수로 판단.
+
 # MyInsuranceCalc.com 인수인계 (2026-12-01 — 31회차)
 
 ## 데이터 (Bing 12/1, GSC ~11/28, GA4 11/3~11/30)
