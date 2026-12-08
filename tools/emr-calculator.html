@@ -74,7 +74,7 @@
       "name": "Does one big claim or several small claims hurt my EMR more?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Several small claims hurt more. Only the first $17,500 of each individual claim falls into the primary layer, and the primary layer carries full weight in the formula. Everything above that split point is discounted heavily because severity is treated as partly random. Six claims of $25,000 each and one claim of $150,000 involve identical total dollars, but the six-claim scenario can produce a mod roughly 30% higher."
+        "text": "Several small claims hurt more. Only the first part of each claim, up to your state's split point ($26,000 in North Carolina for 2026 ratings, $17,500 in this calculator's default), falls into the primary layer, and the primary layer carries full weight in the formula. Everything above that split point is discounted heavily because severity is treated as partly random. Six claims of $25,000 each and one claim of $150,000 involve identical total dollars, but the six-claim scenario can produce a mod roughly 30% higher."
       }
     },
     {
@@ -100,10 +100,18 @@
         "@type": "Answer",
         "text": "No. In most NCCI states, medical-only claims are discounted to 30% of their value for experience rating purposes. This is the mechanism that makes return-to-work and modified-duty programmes financially worthwhile: moving an injured worker to light duty can convert an indemnity claim into a medical-only claim, cutting its experience rating impact by 70%."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the experience mod split point in my state?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "NCCI sets a separate split point for each state it rates, updated with the state's annual filing, replacing the old countrywide $18,500 from late 2023. Examples: North Carolina $26,000 for ratings effective April 1, 2026; Louisiana $38,000 and Utah $13,300 when state-specific values began in 2024. Your experience rating worksheet shows the figure used for your mod."
+      }
     }
   ]
 }
-  </script>
+</script>
 </head>
 <body>
 <main>
@@ -133,7 +141,7 @@
                 <option value="light_mfg">Light Manufacturing / Assembly</option>
                 <option value="heavy_mfg">Heavy Manufacturing / Industrial</option>
                 <option value="warehousing">Warehousing / Distribution</option>
-                <option value="construction">Construction (General Contractor)</option>
+                <option value="construction" selected>Construction (General Contractor)</option>
                 <option value="roofing">Construction (Roofing)</option>
                 <option value="electrical">Construction (Electrical / Plumbing)</option>
                 <option value="trucking">Trucking / Transportation</option>
@@ -163,6 +171,12 @@
               <p style="font-size:0.8rem;color:var(--text-muted);margin-top:4px;">Count every reported claim, including small medical-only ones. Claim <em>frequency</em> affects your mod more than claim size, so this field changes the result significantly.</p>
             </div>
 
+            <div class="form-group">
+              <label for="emr-split">Your State&rsquo;s Split Point ($ per claim)</label>
+              <input type="number" id="emr-split" placeholder="e.g. 17500" min="5000" max="60000" step="500" value="17500" />
+              <p style="font-size:0.8rem;color:var(--text-muted);margin-top:4px;">Printed on your experience rating worksheet. NCCI now sets it state by state (for example $26,000 in North Carolina for 2026 ratings); leave $17,500 if you don&rsquo;t know it.</p>
+            </div>
+
             <button class="btn-calc" onclick="calcEMR()">Calculate Now</button>
 
             <div class="result-box" id="emr-result">
@@ -181,7 +195,16 @@
             <h2>How the Real EMR Formula Works</h2>
             <p>Rating bureaus like the National Council on Compensation Insurance (NCCI) — which operates in most states — or an independent state bureau (used by California, New York, Pennsylvania, Delaware, New Jersey, Michigan, and a handful of others) calculate your official EMR using a formula structured roughly as:</p>
             <p style="text-align:center;font-weight:600;margin:20px 0;">EMR = (Actual Primary Losses + Weighted Actual Excess Losses + Ballast) ÷ (Expected Primary Losses + Weighted Expected Excess Losses + Ballast)</p>
-            <p>The "primary" vs. "excess" split exists because claim frequency is a stronger predictor of future losses than claim severity — a business with five $2,000 claims is statistically riskier going forward than a business with one $10,000 claim, even though the total dollar amount is similar. The "ballast" value stabilizes the formula for smaller employers so that a single catastrophic claim doesn't produce an unreasonably extreme mod. This calculator now implements that structure rather than a flat loss ratio: it splits your losses at a <strong>$17,500 per-claim split point</strong>, weights the excess layer according to how credible your size makes your own experience, and applies a ballast that shrinks in relative terms as the employer grows. Because the actual weighting and ballast tables are bureau-published, vary by state, and are recalibrated annually, the values here are generic approximations — only your rating bureau or carrier can give you your official number. Note that the payroll and claims data feeding this formula comes directly from your annual <a href="/blog/workers-comp-audit-guide.html">workers' comp premium audit</a> — accurate audit records support an accurate EMR.</p>
+            <p>The "primary" vs. "excess" split exists because claim frequency is a stronger predictor of future losses than claim severity — a business with five $2,000 claims is statistically riskier going forward than a business with one $10,000 claim, even though the total dollar amount is similar. The "ballast" value stabilizes the formula for smaller employers so that a single catastrophic claim doesn't produce an unreasonably extreme mod. This calculator now implements that structure rather than a flat loss ratio: it splits your losses at <strong>the per-claim split point you enter</strong> ($17,500 by default), weights the excess layer according to how credible your size makes your own experience, and applies a ballast that shrinks in relative terms as the employer grows. Because the actual weighting and ballast tables are bureau-published, vary by state, and are recalibrated annually, the values here are generic approximations — only your rating bureau or carrier can give you your official number. Note that the payroll and claims data feeding this formula comes directly from your annual <a href="/blog/workers-comp-audit-guide.html">workers' comp premium audit</a> — accurate audit records support an accurate EMR.</p>
+
+            <h2>Your State&rsquo;s Split Point Is No Longer $17,500 Everywhere</h2>
+            <p>Until late 2023, every state where NCCI runs experience rating used one countrywide split point, last set at $18,500. NCCI&rsquo;s Item E-1409 replaced it with a <strong>state-specific split point</strong>, phased in with each state&rsquo;s rate filing from November 1, 2023, and indexed every year after. Each state&rsquo;s figure is chosen so that roughly 40% of expected losses fall below it, which means high-cost states get a higher split point and low-cost states a lower one.</p>
+            <ul>
+              <li><strong>North Carolina:</strong> $25,000 from April 1, 2024, $25,500 in 2025 and <strong>$26,000 for ratings effective April 1, 2026</strong> (NCRB).</li>
+              <li><strong>Louisiana:</strong> $38,000 when the state-specific value took effect May 1, 2024, the highest of the NCCI states.</li>
+              <li><strong>Utah:</strong> $13,300 from January 1, 2024, among the lowest.</li>
+            </ul>
+            <p>A higher split point puts more of every claim into the fully weighted primary layer, so the same claim moves your mod more in North Carolina than it would have under the old $18,500. Independent bureaus (California, New York, Pennsylvania, New Jersey, Delaware, Michigan and others) and Washington&rsquo;s L&amp;I use their own formulas and values. The split point that applies to you is printed on your experience rating worksheet; enter it above for a closer estimate. The same filings also reset the per-claim cap that limits how much of one very large claim counts at all (North Carolina: $192,500 for 2026 ratings).</p>
 
             <h2>What Counts as an Incurred Loss?</h2>
             <p>Incurred losses include both money already paid out on a claim and money still reserved (set aside) for expected future payments on open claims — medical treatment, indemnity (lost wage) benefits, and case reserves. A claim doesn't need to be closed to count; open claims with active reserves are included at their current reserved value, which is one reason EMR calculations use claims data from one to three years in the past — reserves need time to stabilize before the rating bureau finalizes the calculation.</p>
@@ -216,13 +239,13 @@
                 </tbody>
               </table>
             </div>
-            <p style="font-size:0.85rem;color:var(--text-muted);">Both scenarios assume a roofing classification with $600,000 of three-year payroll.</p>
+            <p style="font-size:0.85rem;color:var(--text-muted);">Both scenarios assume a roofing classification with $600,000 of three-year payroll and a $17,500 split point.</p>
             <p>Identical dollars of loss, and roughly a <strong>30% difference in premium</strong>. The reason is the split point: only the first $17,500 of any single claim lands in the primary layer, and the primary layer is what carries full weight. Everything above the split point falls into the excess layer, which is discounted heavily because severity is considered partly random and largely outside management's control. Frequency, by contrast, is treated as a direct signal of how your worksite is run.</p>
             <p>The practical consequences are specific and actionable:</p>
             <ul>
               <li><strong>Small claims are not small.</strong> A $4,000 medical-only claim enters the primary layer at its full value. Several of those will move your mod more than one catastrophic loss will.</li>
               <li><strong>Report-only incidents still count if a claim is opened.</strong> The decision point is whether a claim gets filed, not how much it eventually pays.</li>
-              <li><strong>A big claim's damage is capped, but its reserve is not.</strong> Only $17,500 hits the primary layer, but the excess portion still counts at the weighted rate, and open reserves are counted at their reserved value, not their eventual settlement.</li>
+              <li><strong>A big claim's damage is capped, but its reserve is not.</strong> Only the split-point amount hits the primary layer, but the excess portion still counts at the weighted rate, and open reserves are counted at their reserved value, not their eventual settlement.</li>
               <li><strong>Return-to-work programmes work on exactly this mechanism.</strong> Moving an injured worker to modified duty converts what would have been an indemnity claim into a medical-only claim, and in most NCCI states medical-only claims are discounted to 30% of their value for experience rating purposes. That single rule is why light-duty programmes pay for themselves.</li>
             </ul>
 
@@ -265,7 +288,7 @@
             <h3>How much does a bad EMR actually cost?</h3>
             <p>The EMR multiplies your entire base premium, so the dollar impact scales with your payroll and classification rate. On a $100,000 base premium, the difference between a 0.80 mod and a 1.30 mod is $50,000 per year — and that gap repeats every year until claims experience improves, since EMR reflects a rolling three-year window.</p>
             <h3>Does one big claim or several small claims hurt my EMR more?</h3>
-            <p>Several small claims hurt more. Only the first $17,500 of each individual claim falls into the primary layer, and the primary layer carries full weight in the formula. Everything above that split point is discounted heavily because severity is treated as partly random. Six claims of $25,000 each and one claim of $150,000 involve identical total dollars, but the six-claim scenario can produce a mod roughly 30% higher.</p>
+            <p>Several small claims hurt more. Only the first part of each claim, up to your state's split point ($26,000 in North Carolina for 2026 ratings, $17,500 in this calculator's default), falls into the primary layer, and the primary layer carries full weight in the formula. Everything above that split point is discounted heavily because severity is treated as partly random. Six claims of $25,000 each and one claim of $150,000 involve identical total dollars, but the six-claim scenario can produce a mod roughly 30% higher.</p>
             <h3>What EMR do I need to prequalify for contractor work?</h3>
             <p>Most general contractors, owners, and third-party prequalification platforms set the threshold at 1.00, with some higher-hazard programmes tightening to 0.90. Because a mod above the line can remove you from a bid list entirely rather than just raising your premium, the contract consequence is usually far larger than the premium consequence.</p>
             <h3>How can I lower my EMR before a prequalification deadline?</h3>
@@ -273,7 +296,9 @@
             <h3>Do medical-only claims count the same as lost-time claims?</h3>
             <p>No. In most NCCI states, medical-only claims are discounted to 30% of their value for experience rating purposes. This is the mechanism that makes return-to-work and modified-duty programmes financially worthwhile: moving an injured worker to light duty can convert an indemnity claim into a medical-only claim, cutting its experience rating impact by 70%.</p>
 
-<p class="article-disclaimer">This calculator provides a directional estimate only. It follows the structure of the official experience rating formula — including the per-claim primary/excess split, credibility weighting, and a ballast term — but the split point, weighting factors, ballast values, and expected loss rates used by NCCI and state rating bureaus are bureau-published, vary by state, and are recalibrated periodically. The generic parameters used here will not match your bureau's. It is not a substitute for your official Experience Rating Worksheet. For your actual EMR, request it from your workers' compensation carrier or your state's rating bureau. This tool does not constitute insurance, financial, or legal advice.</p>
+            <h3>What is the experience mod split point in my state?</h3>
+            <p>NCCI sets a separate split point for each state it rates, updated with the state's annual filing, replacing the old countrywide $18,500 from late 2023. Examples: North Carolina $26,000 for ratings effective April 1, 2026; Louisiana $38,000 and Utah $13,300 when state-specific values began in 2024. Your experience rating worksheet shows the figure used for your mod.</p>
+            <p class="article-disclaimer">This calculator provides a directional estimate only. It follows the structure of the official experience rating formula — including the per-claim primary/excess split, credibility weighting, and a ballast term — but the split point, weighting factors, ballast values, and expected loss rates used by NCCI and state rating bureaus are bureau-published, vary by state, and are recalibrated periodically. The generic parameters used here will not match your bureau's. It is not a substitute for your official Experience Rating Worksheet. For your actual EMR, request it from your workers' compensation carrier or your state's rating bureau. This tool does not constitute insurance, financial, or legal advice.</p>
           </div>
         </div>
 
@@ -332,7 +357,7 @@ const industryRates = {
 
 function fmt(n) { return '$' + Math.round(n).toLocaleString(); }
 
-const SPLIT_POINT = 17500;   // NCCI per-claim primary/excess split point
+const SPLIT_DEFAULT = 17500; // used when no state split point is entered
 const D_RATIO = 0.25;        // generic share of expected losses treated as primary
 
 function calcEMR() {
@@ -340,6 +365,8 @@ function calcEMR() {
   const payroll = parseFloat(document.getElementById('emr-payroll').value) || 0;
   const losses = Math.max(0, parseFloat(document.getElementById('emr-losses').value) || 0);
   const claims = Math.max(0, Math.round(parseFloat(document.getElementById('emr-claims').value) || 0));
+  const splitIn = parseFloat(document.getElementById('emr-split').value);
+  const SPLIT_POINT = (splitIn >= 5000 && splitIn <= 60000) ? splitIn : SPLIT_DEFAULT;
 
   if (payroll <= 0) { alert('Please enter your 3-year total payroll.'); return; }
   if (losses > 0 && claims === 0) { alert('You entered losses but no claims. Please enter how many claims those losses came from.'); return; }

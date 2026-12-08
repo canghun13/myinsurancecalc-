@@ -1,3 +1,27 @@
+# MyInsuranceCalc.com 인수인계 (2026-12-08 — 33회차)
+
+## 데이터 (Bing 12/8, GSC ~12/5, GA4 11/10~12/7)
+- Bing 노출 42,970→43,803, 클릭 342→368. pilots 35,200/0(비인간, 무시).
+- 사장·임원 급여 허브 1,450→1,866, 클릭 49→64(순위 4.1) — 계속 1위. 주별 임원·LLC 멤버 한도 롱테일(SC·KS·UT·WI·NJ·MO·IL·OK·TN·PA·VT·CO) 지속.
+- EMR 계산기 731/18, WC WA 198→296(근로자 부담분·L&I 요율), IL 클릭 17, NV 11, health 1,773/67.
+- Google: 크롤링됨-미색인 129, 발견됨-미색인 42 — 12/4까지 변화 없음(12/2 noindex 조치 반영 전). 클릭 0 유지.
+- GA4 활성 964(direct 777, 싱가포르 260 — 봇성), bing 131.
+
+## 작업 (12/8)
+1. **WA·OR 2027 확정 반영(“proposed” 문구 정리 완료)**: WA L&I 11/30 채택 4.9%. WA 페이지 class 표를 **2027 시간당 요율**로 교체(WSR 26-19-114 기금별 요율 + 보충연금 $0.1978: 0507 $6.0407/근로자 $1.0594, 0510 $4.7452, 1102 $3.7733, 0301 $2.1594, 6108 $0.8513, 3905 $0.5478, 4904 $0.2309) + 변화율·연간 비용, FAQ “rate per hour in 2027”. OR: 순보험료 +2.1% 확정, WBF 2.2¢+BEF 0.2¢=2.4¢, 부과금 9.8%. do-employees-pay 블로그 동일 정리.
+2. **WC 주별 50개 품질 수정(구글 미색인 대응 연장선)**: 근거 없던 “Avg. Rate / $100”(예: OH $1.72 — 실제 지수 $0.68과 모순) → **Oregon DCBS 2024 지수**(gen/wc_cost.py OR24)로 히어로·meta·본문·FAQ 교체, **가짜 도시별 요율표 50개 삭제**, 면책 문구 출처 명시, 허브 카드 50개 지수로 교체 + 사실 오류 카드 수정(AK “최고 요율”, SD “최저”, IL·NJ·NY 도시 요율 주장). AK·SD·NY 본문 순위 주장도 지수와 맞춤. 스크립트 gen/wc_index_fix.py.
+3. **EMR 계산기**: 분할점이 2023.11부터 주별(NCCI E-1409)인데 $17,500 고정이던 것 수정 — 주별 split point 입력란 추가(기본 17,500), 설명 섹션(NC 2026 $26,000·LA $38,000·UT $13,300, NC 1청구 한도 $192,500) + FAQ. 기본 업종을 건설로(사무직 기본값에서 6.37 나오던 문제).
+4. **신규: blog/workers-comp-rate-changes-2027-by-state** — 2027 승인/제안 현황 표(FL −7.4, IN·UT −5.6, MD −5.4, CT −4.9, OK −4.8, CO −3.9안, NH −2.9, NJ −1.9, WV −1.6, NM −0.5안, MO·KY 0.0, OR +2.1, WA +4.9) + 2026 중 시행(NY −22% 10/1, TN +4.8% 10/1, OH −1% 7/1). 해당 16개 주 WC 페이지에 “2027 change/Latest change” 문단 + 링크. 블로그 인덱스·홈·llms·WC 허브·sitemap 등록.
+- gen/article.py에 date·month 인자 복구(build(..., date=, month=)).
+- 검증: 482파일, json/균형/링크/FAQ 0, sitemap 230, 390/1280 넘침 0. EMR 계산기 JS 동작 확인.
+
+## 다음
+1. **2027 요율 표 매주 갱신**(이 글은 weekly): 미확인 1/1 주 — AK·AZ·HI·ID·IL·IA·KS·DC·SC(4/1)·GA·AL(3/1)·MS·NE(2/1)·NV(3/1)·VA·NC(4/1)·ME·VT·MT·SD·LA·WI·MN·MI·CA·PA·DE·TX. CO·NM 승인 여부 확인 후 “Proposed”→“Approved”.
+2. 12/15 이후 GSC: noindex 250개 “제외” 증가 확인, WC·health·블로그 색인 추이. car 재공개 판단은 12월 말~1월.
+3. 1월: NJ·IN·MN 1/1/2027 임원 한도, ICW 2027판. NJ 2027 최대 주급 $1,241·최소 $331(1/1/2027 부상분) — NJ WC 페이지 반영 필요.
+4. Nebraska 2027.1.1 deductible “net reporting”(LB455) — EMR 계산기/NE 페이지 소재.
+5. 이월: WC 최대치 ND·WV·WI·WY, NY 2026.7.1; 소유자 제외(officer/LLC exclusion) 50개 주 표 — 허브 동반 신규 후보(경쟁 있음, 조사량 큼); 신체부위 클러스터; STR; renters·business 재작성.
+
 # MyInsuranceCalc.com 인수인계 (2026-12-02 — 32회차, 구글 색인 대응)
 
 ## 진단
