@@ -1,3 +1,26 @@
+# MyInsuranceCalc.com 인수인계 (2026-12-15 — 34회차)
+
+## 데이터 (Bing 12/15, GSC ~12/12, GA4 11/17~12/14)
+- Bing 노출 43,803→44,523, 클릭 368→390. 사장·임원 허브 1,866→2,265, 클릭 64→74(순위 4.2). WA WC 296→463(클릭 10), NV 140/12, IL 249/17, EMR 730/19, term-vs-whole 120/1(순위 10.9).
+- 새 수요: "state executive officer caps for 2027"(클릭 2), "missouri llc member payroll 2027", "2026 corporate officers limits", "tn general liability owner payroll 31,700"(GL 오너 급여 — 미조사).
+- Google: 크롤링됨-미색인 129→154(이 중 100개가 12/2 noindex 페이지 — 재크롤 전 상태, 정상), 색인 대상 54(대부분 11월 크롤 = 12/8 WC 수정 전). 발견됨-미색인 42→37(블로그 위주, 사장 허브 포함). 클릭 0.
+- GA4 활성 1,004(direct 834, 싱가포르 351 봇성), bing 120. 2027 요율 블로그 첫 주 조회 8.
+
+## 작업 (12/15)
+1. **사장·임원 허브(1위 페이지) 2027 섹션**: "2027 Limits Announced So Far" 표 — IN $57,200–$265,200(ICRB), MN $76,752–$307,008(가족 최소 $23,036, MWCIA), CT 임원·LLC 최대 $187,200($3,600/주)·파트너/개인 $92,400(CID 11/2 명령), NV 1인당 상한 $102,452.16(1/1/2027; 임원·파트너는 $36,000 유지). 제목/H1 "(2026, With 2027 Updates)", FAQ 추가. IN·MN·CT 주 페이지에 2027 문단.
+2. **NV**: 1/1/2027 상한 $102,452.16, 보험기간 시작일 상한이 기간 내 고정 — NV 페이지·payroll-what-counts 반영.
+3. **NJ 2027 급여 최대/최소** $1,241/$331(2027 사고분) 반영(표·FAQ).
+4. **term-vs-whole 계산기**: "Term vs Whole Life Cost Comparison by Age" 섹션(Policygenius·MoneyGeek 2026: 30세 여 $23 vs $408 등, 20년 차액 $92K~$121K, 차액 6% 투자 시 $205,600) + FAQ. 생명보험 고CPC 대상 보강.
+5. 2027 요율 블로그: CT 문구 정리(“13th straight” 출처 충돌 → 임원 최대 인상으로 교체), 기준일 12/15.
+- 검증: json/균형/링크/FAQ 0, sitemap 230, 390/1280 넘침 0.
+
+## 다음
+1. **2027 임원 한도 계속 추가**(허브 2027 표): KS(브로커 글에 $1,200–$4,800/주 — 공식 확인 필요), MO·OK·FL·MD·IL·KY·NH·NM·WV·AZ·AK·HI·ID·IA·DE·UT(2/1)·NE(2/1) 등. 1월 초 대부분 공개.
+2. **2027 요율 블로그 주간 갱신**: CO(−3.9% 제안, 아직 승인 미확인)·NM 승인 여부, IL·IA·KS·GA·AL·NE·NV·SC·NC·VA 등.
+3. 신규 후보: (a) WA L&I 2027 업종별 시간당 요율 페이지(25개 업종; 설명은 WAC 296-17A 각 조문에서 따와야 함 — 조사량 큼, WA 노출 급증 중), (b) LLC 멤버/임원 포함·제외 규칙 주별(경쟁 corywashington 등), (c) GL 오너 급여 규칙(TN 31,700 쿼리).
+4. 1월: Google 색인 추이(noindex 250 → 제외 이동 확인 후 car 재공개 판단), NJ·IN·MN 1/1 반영 완료 — 나머지 1/1 주.
+5. 이월: WC 최대치 ND·WV·WI·WY, NY 7/1/2026; 신체부위 클러스터; STR; renters·business 재작성.
+
 # MyInsuranceCalc.com 인수인계 (2026-12-08 — 33회차)
 
 ## 데이터 (Bing 12/8, GSC ~12/5, GA4 11/10~12/7)
