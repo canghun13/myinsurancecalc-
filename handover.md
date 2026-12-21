@@ -14,7 +14,8 @@
 - KS 2027 임원 $1,200–$4,800/주·파트너 $62,700는 브로커 자료뿐 — 공식 확인 전 미반영.
 
 - **건강보험 주별 50개(구글 색인 대상)에서 가짜 "Average Premiums by City" 추정표 삭제**(car·WC와 같은 문제; 크롤링됨-미색인 health 19개), 면책 문구 정리.
-- 남은 추정치: home·renters·life·business 주별(구글 noindex 상태, Bing만 노출) — 다음 정리 대상.
+- **home·renters 주별 100개: 추정치 → NAIC 2023 실측(HO-3/HO-4)** (gen/naic_home_renters.py). 히어로·본문·FAQ·meta·허브 카드 교체, 가짜 도시별 표 100개 삭제, home "per $1,000 of coverage" 추정 섹션+FAQ 삭제, renters 월세 대비 비율 NAIC로 재계산(중앙값 13%), NAIC와 모순되는 문구 수정(AK·NE·OH renters). US 평균 HO-3 $1,737, HO-4 $173.
+- 남은 추정치: life(평균 요율·도시 비교)·business(BOP 추정) 주별 — 다음 정리 대상.
 
 ## 다음(요청 시)
 - 2027 임원 한도: KS·MO·OK·FL·IL 등 공식 공개되면 허브 표 추가. Google은 1월 core update 예고(12/16) — 추가 하락 가능.
