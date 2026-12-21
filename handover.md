@@ -1,3 +1,21 @@
+# MyInsuranceCalc.com 인수인계 (2026-12-21 — 35회차)
+
+**사용자 결정(12/15): 도메인 갱신 안 함.** 실업급여 수급 예정, AdSense는 "가치 없는 콘텐츠"로 미승인 상태. 만료일까지 주간 작업은 요청 시에만 최소로.
+
+## 데이터 (Bing 12/21, GSC ~12/19, GA4 11/23~12/20)
+- Bing 노출 44,523→45,135(조종사 비인간 35,191 제외 ~9,900), 클릭 390→~410. 사장·임원 허브 2,265→2,778, 클릭 74→96(순위 4.2) — 계속 성장. "state workers comp owners min/max"(4클릭), "nys maximum executive officers payroll in 2027", "illinois minimum executive officers payroll"(2), "oklahoma executive compensation limit"(2). WA WC 463→574.
+- GA4 활성 1,049(direct 889, 싱가포르 412 봇), bing 116.
+- **Google 색인 악화 원인 확인**: 크롤링됨-미색인 129→148(12/5)→154(12/8). 새로 추가된 25개는 최종 크롤 7~9월 — 재크롤 없이 **기존 색인 페이지가 빠진 것**(renters 17, 블로그 6: diabetes·stomach·lung cancer·SR-22·license suspension, WC MD). 시점이 **Google December 2026 core update(12/2~12/18) + spam update(12/8~9)**와 일치 → 기술 오류 아닌 사이트 단위 품질 재평가. 우리 noindex(12/2)는 해당 페이지가 재크롤되지 않아 무관. 발견됨-미색인 37→39(2027 요율 블로그·remote employees·contact). 블로그 조건별 시리즈 문단 중복률 0~7% — 템플릿 문제 아님.
+- 남은 근본 원인: YMYL인데 작성자 실명·자격 없음(about.html 익명, author=Organization), 외부 링크 거의 없음. 실명/검토자 정보는 사용자만 제공 가능.
+
+## 작업 (12/21)
+- FL 2027 최대 주급 $1,422(1/1/2027 부상분, DWC 12/1 공지; 2026 $1,358) 반영.
+- 2027 요율 블로그: FL 최종명령 11/16·연방 클래스 −12.8%, 기준일 12/21.
+- KS 2027 임원 $1,200–$4,800/주·파트너 $62,700는 브로커 자료뿐 — 공식 확인 전 미반영.
+
+## 다음(요청 시)
+- 2027 임원 한도: KS·MO·OK·FL·IL 등 공식 공개되면 허브 표 추가. Google은 1월 core update 예고(12/16) — 추가 하락 가능.
+
 # MyInsuranceCalc.com 인수인계 (2026-12-15 — 34회차)
 
 ## 데이터 (Bing 12/15, GSC ~12/12, GA4 11/17~12/14)
