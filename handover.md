@@ -1,6 +1,27 @@
+# MyInsuranceCalc.com 인수인계 (2026-12-28 — 36회차)
+
+## 데이터 (Bing 12/28, GSC ~12/26, GA4 11/30~12/27)
+- Bing: 사장·임원 허브 2,778→3,104 노출, 클릭 96→105(순위 4.2) — 계속 1위. EMR 700/18, WA WC 603/10, IL 248/16, NV 162/11. 신규 수요: **GL 오너 급여**("tn general liability owner payroll 31,700" 2클릭, "minimum & maximum general liability payroll limit for a owner", "maximum payroll for owners in washington state for liability insurance audits") → 이번 주 신규 글로 대응.
+- GSC: 크롤링됨-미색인 154→158(새로 4: CA·OR·VA car, DE·WV·WY health — 최종 크롤 8월, 재크롤 없이 탈락; WC ID 12/24 크롤 후 탈락, lymphoma 12/21). 발견됨-미색인 39→41(WC IA·UT가 크롤링됨→발견됨으로 이동). 노출 일 1~14, 클릭 사실상 0. 구조적 변화 없음.
+- GA4 활성 993(direct 835, 싱가포르 409 봇), bing 113.
+
+## 작업 (12/28, 커밋 59184d0)
+1. **신규: blog/general-liability-owner-payroll** — GL(급여 기준 클래스)에서 오너·임원·LLC 멤버 급여: ISO CLM Div. Six Rule 24.E.2.m(정액, 일부 주는 최소/최대), LLC 매니저=임원·멤버=co-partner, 사무/영업 전담·전 기간 비활동 제외, 휴업 12주 초과분 주당 2% 감액, WC와 비교표, 공개 필링 예시(Fremont MI $19,600, Fitchburg NJ $22,500, Hiscox PA $2,080, 1981 ISO $10,400), 무보험 하도급(Westfield·Harford $1M 기준). 허브·감사 가이드·급여 기준 글·WC 허브·블로그/홈·llms·sitemap 연결. gen/p_glowner.py, reg_glowner.py.
+2. **생명 주별 50개 추정치 정리**(gen/life_fix.py): 히어로 Avg. Term/Whole 카드·"Average Life Insurance Rates" 추정표·도시별 표·"Our estimate…" 문단 삭제 → 전국 기준(Policygenius/MoneyGeek 2026: 30세 여 $23/월 등, 종신 10~18배) 문단으로. TX 문장·FAQ(HTML+JSON) 교체, meta·면책 수정. 허브 카드 Avg. term 삭제 + 오류 수정(MA 상속세 $1M→$2M, RI $1.73M→약 $1.84M, WA $2.19M→약 $3M). **CO "등반은 심사 요소 아님" 오류 수정**(고산 등반 등은 flat extra 가능 — dangerous hobbies 글 링크).
+3. **사업자 주별 50개**(gen/biz_fix.py): BOP 추정치 → **MoneyGeek 2026 주별 GL 평균**(1~4인, $1M/$2M, 전국 $123/월, 11/4/2026 갱신; MG dict) + **Oregon 2024 WC 지수**(wc_cost.BY) + Insureon 전국 BOP $83/월. 히어로·섹션·FAQ(HTML+JSON)·meta·면책·허브 카드 교체. ME·VT 기존 수치는 MoneyGeek 출처 표기.
+4. **NJ 2027 임원 한도** $890–$3,550/주($46,280–$184,600, NJCRIB Circular 2529, 11/4/2026) — 허브 2027 표·FAQ·NJ WC 페이지.
+- 확인했으나 미반영: KS 2027(여전히 브로커 자료뿐), CO·NM 2027 승인(공식 발표 미확인 — 블로그 "Proposed" 유지).
+- 검증: 483파일, json/균형/링크/FAQ 0, sitemap 231, 390/1280 넘침 0.
+
+## 다음
+1. 2027 임원 한도: KS·MO·OK·FL·IL·GA·VA 등 1월 공개분 허브 추가. 1/1 이후 NV $102,452.16 등 "2027" 문구 시제 정리.
+2. 2027 요율 블로그: CO·NM 승인, 1/1 주 확정분.
+3. GL 오너 글 Bing 반응 확인 → 반응 있으면 후속(GL 감사 하도급 비용, GL 클래스 코드별 기준) 검토.
+4. 이월: WC 최대치 ND·WV·WI·WY; 신체부위 클러스터; STR; WA L&I 2027 업종별 요율 페이지.
+
 # MyInsuranceCalc.com 인수인계 (2026-12-21 — 35회차)
 
-**사용자 결정(12/15): 도메인 갱신 안 함.** 실업급여 수급 예정, AdSense는 "가치 없는 콘텐츠"로 미승인 상태. 만료일까지 주간 작업은 요청 시에만 최소로.
+**사용자 결정(12/15): 도메인 갱신 안 함.** AdSense 미승인. **단 12/21 사용자 지시: 작업은 제대로 계속(최소화 금지). 실명 작성자·'도메인 나이 대비 페이지 수' 얘기 절대 금지.**
 
 ## 데이터 (Bing 12/21, GSC ~12/19, GA4 11/23~12/20)
 - Bing 노출 44,523→45,135(조종사 비인간 35,191 제외 ~9,900), 클릭 390→~410. 사장·임원 허브 2,265→2,778, 클릭 74→96(순위 4.2) — 계속 성장. "state workers comp owners min/max"(4클릭), "nys maximum executive officers payroll in 2027", "illinois minimum executive officers payroll"(2), "oklahoma executive compensation limit"(2). WA WC 463→574.
